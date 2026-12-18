@@ -16,7 +16,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="assets/img/hogaza-fondo-640.jpg" imagesrcset="assets/img/hogaza-fondo-640.jpg 640w, assets/img/hogaza-fondo.jpg 732w" imagesizes="(max-width: 1080px) 92vw, 46vw">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      // Intro con el logo: una vez por sesión, sin anclas en la URL y sólo si no se pidió reducir el movimiento
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('fr-intro')) {
+          sessionStorage.setItem('fr-intro', '1');
+          d.classList.add('has-intro');
+          setTimeout(function () { d.classList.add('intro-done'); }, 2700);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -33,6 +46,20 @@
 </svg>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Intro con el logo (sólo con JavaScript activo, ver <head>) -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-layer intro-layer--back"></div>
+  <div class="intro-layer intro-layer--front"></div>
+  <div class="intro-in">
+    <div class="intro-mark">
+      <svg class="intro-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97"/></svg>
+      <svg class="intro-ring intro-ring--dash" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/></svg>
+      <img src="assets/img/logo-fragonia-marron.png" alt="" width="150" height="150">
+    </div>
+    <p class="intro-tag"><span>Panadería artesanal</span><svg><use href="#i-wheat"/></svg><span>Miramar</span></p>
+  </div>
+</div>
 
 <!-- ======================= HEADER ======================= -->
 <header class="hd">
@@ -52,24 +79,52 @@
       <a class="btn btn-dark btn-sm hd-cta" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>Hacer un pedido
       </a>
-      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
-        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+      <div class="hd-mob">
+        <a class="hd-wa" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil">
+          <span class="menu-lbl">Menú</span>
+          <span class="menu-ic" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
     </div>
-    <nav class="mnav" id="menu-movil" aria-label="Menú móvil" hidden>
-      <a href="#inicio">Inicio</a>
-      <a href="#productos">Productos</a>
-      <a href="#esencia">Nuestra esencia</a>
-      <a href="#gift-card">Gift card</a>
-      <a href="#encontrarnos">Dónde encontrarnos</a>
-      <a href="#contacto">Contacto</a>
-      <a class="btn btn-dark" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener">
-        <svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp
-      </a>
-    </nav>
   </div>
 </header>
+
+<!-- Menú del celular (pantalla completa) -->
+<div class="mnav" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <span class="mnav-blob" aria-hidden="true"></span>
+  <div class="mnav-top">
+    <img src="assets/img/logo-fragonia-crema.png" alt="" width="54" height="54">
+    <button class="mnav-close" type="button" aria-label="Cerrar menú">
+      <span>Cerrar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mnav-links" aria-label="Menú móvil">
+    <a href="#inicio" style="--i:0"><span class="mn">01</span><span class="mt">Inicio</span></a>
+    <a href="#productos" style="--i:1"><span class="mn">02</span><span class="mt">Productos</span></a>
+    <a href="#esencia" style="--i:2"><span class="mn">03</span><span class="mt">Nuestra esencia</span></a>
+    <a href="#gift-card" style="--i:3"><span class="mn">04</span><span class="mt">Gift card</span></a>
+    <a href="#encontrarnos" style="--i:4"><span class="mn">05</span><span class="mt">Dónde encontrarnos</span></a>
+    <a href="#contacto" style="--i:5"><span class="mn">06</span><span class="mt">Contacto</span></a>
+  </nav>
+  <div class="mnav-foot">
+    <div class="mnav-info">
+      <p><svg aria-hidden="true"><use href="#i-pin"/></svg>Av. 40 esq. 37, Miramar</p>
+      <p><svg aria-hidden="true"><use href="#i-clock"/></svg>Feria Verde: miércoles y sábados, 8 a 13 h</p>
+    </div>
+    <div class="mnav-btns">
+      <a class="btn btn-light" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/fragonia_panaderia_artesanal/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram
+      </a>
+    </div>
+  </div>
+</div>
 
 <main id="contenido">
 
@@ -77,9 +132,11 @@
   <section class="hero" id="inicio" aria-labelledby="hero-t">
     <div class="wrap">
       <div class="hero-g">
-        <div>
-          <span class="eyebrow ld d1"><svg aria-hidden="true"><use href="#i-wheat"/></svg>Hecho artesanalmente en Miramar</span>
-          <h1 class="h1 ld d2" id="hero-t">Pan de verdad. <em>Hecho con tiempo.</em></h1>
+        <div class="hero-txt">
+          <div class="hero-title">
+            <span class="eyebrow ld d1"><svg aria-hidden="true"><use href="#i-wheat"/></svg>Hecho artesanalmente en Miramar</span>
+            <h1 class="h1" id="hero-t"><span class="ln"><span>Pan de verdad.</span></span> <em class="ln"><span>Hecho con tiempo.</span></em></h1>
+          </div>
           <p class="lead ld d3">Panes de masa madre, ingredientes naturales y el sabor de lo artesanal, horneados en el corazón de Miramar.</p>
           <div class="hero-ctas ld d4">
             <a class="btn btn-dark" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener">

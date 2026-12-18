@@ -15,28 +15,58 @@
     link.href = waUrl(link.getAttribute('data-wa'));
   });
 
-  /* ---------- Menú móvil ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Menú móvil (pantalla completa) ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu-movil');
+  var menuClose = menu ? menu.querySelector('.mnav-close') : null;
+  var closeTimer = null;
 
-  function setMenu(open) {
-    if (!menuBtn || !menu) return;
+  function isOpen() {
+    return menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
+  }
+
+  function setMenu(open, returnFocus) {
+    if (!menuBtn || !menu || open === isOpen()) return;
+    clearTimeout(closeTimer);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+
+    if (open) {
+      menu.hidden = false;
+      void menu.offsetWidth; // fuerza el reflow para que la transición arranque
+      menu.classList.add('is-open');
+      if (menuClose) menuClose.focus();
+    } else {
+      menu.classList.remove('is-open');
+      closeTimer = setTimeout(function () { menu.hidden = true; }, reduced ? 0 : 700);
+      if (returnFocus) menuBtn.focus();
+    }
   }
 
   if (menuBtn && menu) {
-    menuBtn.addEventListener('click', function () {
-      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
-    });
+    menuBtn.addEventListener('click', function () { setMenu(true); });
+    if (menuClose) menuClose.addEventListener('click', function () { setMenu(false, true); });
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) setMenu(false);
     });
     menu.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        setMenu(false);
-        menuBtn.focus();
+        setMenu(false, true);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // Mantener el foco dentro del menú abierto
+      var items = menu.querySelectorAll('a, button');
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
     window.matchMedia('(min-width: 1081px)').addEventListener('change', function (e) {
@@ -65,7 +95,6 @@
 
   /* ---------- Aparición de elementos al entrar en pantalla ---------- */
   var revealables = document.querySelectorAll('.rv, .rv-img');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduced || !('IntersectionObserver' in window)) {
     revealables.forEach(function (el) { el.classList.add('in'); });
