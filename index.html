@@ -484,15 +484,38 @@
 
 <!-- ======================= FOOTER ======================= -->
 <footer class="ft dark">
+  <span class="ft-blob" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="ft-g">
-      <div class="ft-brand">
-        <img class="ft-logo" src="assets/img/logo-fragonia-crema.png" alt="Fragonia Panadería Artesanal" width="112" height="112" loading="lazy">
-        <p><span class="ft-name">Fragonia Panadería Artesanal</span><br>Panadería y pastelería integral artesanal, de Silvana Oliva. Miramar, Buenos Aires.</p>
+    <div class="ft-top">
+      <div class="ft-seal">
+        <svg class="ft-ring" viewBox="0 0 144 144" aria-hidden="true">
+          <defs><path id="circ-ft" d="M72,72 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0"/></defs>
+          <text font-family="Manrope, sans-serif" font-size="9.4" font-weight="700" letter-spacing="2.6" fill="currentColor"><textPath href="#circ-ft">PANADERÍA ARTESANAL · MIRAMAR · MASA MADRE ·</textPath></text>
+        </svg>
+        <img src="assets/img/logo-fragonia-crema.png" alt="Fragonia Panadería Artesanal" width="150" height="150" loading="lazy">
       </div>
-      <nav aria-labelledby="ft-nav">
+      <div class="ft-intro rv">
+        <p class="ft-phrase">Hecho a mano, <em>con tiempo y masa madre.</em></p>
+        <p class="ft-desc">Panadería y pastelería integral artesanal de Silvana Oliva, en Miramar, Buenos Aires.</p>
+      </div>
+    </div>
+
+    <div class="ft-g">
+      <div class="ft-col rv">
+        <h2>Visitanos</h2>
+        <p class="ft-big">Av. 40 esq. 37<br>Miramar, Buenos Aires</p>
+        <a class="ft-lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%2040%20y%2037%2C%20Miramar%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">Cómo llegar<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ft-col rv">
+        <h2>Horarios</h2>
+        <dl class="ft-hours">
+          <div><dt>Lun · Mar · Jue · Vie</dt><dd>8–12 y 17–20 h<small>Consultas y pedidos</small></dd></div>
+          <div><dt>Mié · Sáb</dt><dd>8–13 h<small>Feria Verde</small></dd></div>
+        </dl>
+      </div>
+      <nav class="ft-col rv" aria-labelledby="ft-nav">
         <h2 id="ft-nav">Navegación</h2>
-        <ul>
+        <ul class="ft-nav">
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#productos">Productos</a></li>
           <li><a href="#esencia">Nuestra esencia</a></li>
@@ -501,19 +524,22 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
-      <div>
-        <h2>Contacto</h2>
-        <ul>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%2040%20y%2037%2C%20Miramar%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Av. 40 esq. 37, Miramar</a></li>
-          <li><a href="https://www.instagram.com/fragonia_panaderia_artesanal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@fragonia_panaderia_artesanal</a></li>
-          <li><a href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a></li>
-        </ul>
+      <div class="ft-col rv">
+        <h2>Seguinos</h2>
+        <div class="ft-social">
+          <a class="ft-pill" href="https://www.instagram.com/fragonia_panaderia_artesanal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+          <a class="ft-pill ft-pill--wa" href="https://wa.me/" data-wa="pedido" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+        <p class="ft-handle">@fragonia_panaderia_artesanal</p>
       </div>
     </div>
-    <p class="ft-phrase">Hecho a mano, con tiempo y masa madre.</p>
+
+    <p class="ft-word rv-letters" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">g</span><span style="--i:4">o</span><span style="--i:5">n</span><span style="--i:6">i</span><span style="--i:7">a</span></p>
+
     <div class="ft-bot">
       <span>© <span id="anio">2026</span> Fragonia Panadería Artesanal · Miramar, Buenos Aires</span>
       <span>Algunas fotografías son ilustrativas</span>
+      <a class="ft-up" href="#inicio">Volver arriba<span aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </footer>

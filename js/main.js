@@ -94,7 +94,7 @@
   }
 
   /* ---------- Aparición de elementos al entrar en pantalla ---------- */
-  var revealables = document.querySelectorAll('.rv, .rv-img');
+  var revealables = document.querySelectorAll('.rv, .rv-img, .rv-letters');
 
   if (reduced || !('IntersectionObserver' in window)) {
     revealables.forEach(function (el) { el.classList.add('in'); });
