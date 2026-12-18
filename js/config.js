@@ -17,6 +17,8 @@ window.FRAGONIA_CONFIG = {
     masa: '¡Hola Fragonia! Quería consultar por los panes de masa madre disponibles.',
     integrales: '¡Hola Fragonia! Quería consultar por los panificados integrales disponibles.',
     pasteleria: '¡Hola Fragonia! Quería consultar por la pastelería disponible.',
-    temporada: '¡Hola Fragonia! ¿Qué especialidades de temporada tienen esta semana?'
+    temporada: '¡Hola Fragonia! ¿Qué especialidades de temporada tienen esta semana?',
+    giftcard: '¡Hola Fragonia! Quiero regalar una gift card. ¿Qué valores tienen y cómo la pido?',
+    singluten: '¡Hola Fragonia! Me gustaría enterarme cuando lancen la línea sin gluten.'
   }
 };
